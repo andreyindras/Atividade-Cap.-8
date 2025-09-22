@@ -1,0 +1,40 @@
+Se fosse implementar esse mesmo programa usando apenas goto e rótulos:
+
+
+função processar_lista(numeros):
+    i := 0
+    
+inicio_loop:
+    se (i >= tamanho(numeros)) então
+        goto fim_sem_resultado
+    
+    numero := numeros[i]
+    
+    se (numero == 0) então
+        goto parar_execucao
+    
+    se (numero < 0) então
+        goto proximo_numero
+    
+    se (numero % 2 == 0) então
+        goto retornar_dobro
+    
+proximo_numero:
+    i := i + 1
+    goto inicio_loop
+
+retornar_dobro:
+    resultado := numero * 2
+    retornar resultado
+
+parar_execucao:
+    imprimir "Encontrado 0, parando execução"
+    goto fim_sem_resultado
+
+fim_sem_resultado:
+    retornar nulo
+
+
+Com o uso do goto, o código ficaria confuso, cheio de saltos manuais, difícil de entender e manter.
+O código com break, continue e return segue um fluxo natural de leitura, enquanto o goto cria saltos que quebram a sequência lógica.
+Estruturas de controle modernas encapsulam a lógica de forma clara, facilitando modificações futuras. Com goto, qualquer mudança pode afetar múltiplos pontos de salto.
